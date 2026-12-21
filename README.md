@@ -1,21 +1,31 @@
 # Mini Movies App
 
-Application React pour rechercher des films et consulter leurs détails (API OMDb).
+Application React qui permet de rechercher des films et de consulter leurs détails grâce à l'API OMDb.
 
 ## Fonctionnalités
-- Films en tendance sur l'accueil
-- Recherche par titre (formulaire contrôlé)
-- Détails : synopsis, acteurs, genre, note IMDb
-- Page « À propos » et navigation avec React Router
+- Films en tendance sur la page d'accueil
+- Recherche de films par titre
+- Détails d'un film : synopsis, acteurs, genre et note IMDb
+- Page « À propos »
+- Navigation entre les pages avec une barre de navigation
 
-## Lancer le projet
+## Technologies
+React 18, React Router 6, Vite, OMDb API
+
+## Installation
 ```bash
 npm install
 npm run dev
 ```
 
-## Technologies
-React 18, React Router 6, Vite, OMDb API
+## Structure du projet
+- `src/components` : SearchForm, MovieCard, Navbar
+- `src/pages` : Home, Movies, MovieDetails, About
+- `src/api.js` : appels à l'API OMDb
 
 ## Liens
-- Application déployée : (à compléter avec le lien Vercel)
+- Dépôt GitHub : https://github.com/charaf-elahrache-dev /mini-movies-app
+- Application déployée : https://mini-movies-app.vercel.app
+
+## Auteur
+charaf eddine 
