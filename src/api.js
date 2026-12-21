@@ -1,9 +1,12 @@
-const URL_API = 'https://www.omdbapi.com/?apikey=4a3b711b'
+const API_KEY = '3d93a716'
+const API_URL = `https://www.omdbapi.com/?apikey=${API_KEY}`
 
-export async function appelOmdb(params) {
-  const reponse = await fetch(`${URL_API}&${new URLSearchParams(params)}`)
-  if (!reponse.ok) throw new Error('Erreur réseau, réessayez.')
-  const data = await reponse.json()
-  if (data.Response === 'False') throw new Error(data.Error)
+export async function omdb(params, signal) {
+  const res = await fetch(`${API_URL}&${new URLSearchParams(params)}`, { signal })
+  const data = await res.json().catch(() => null)
+  if (!res.ok || !data || data.Response === 'False') {
+    throw new Error(data?.Error || `Erreur réseau (${res.status})`)
+  }
   return data
 }
+export const appelOmdb = omdb
